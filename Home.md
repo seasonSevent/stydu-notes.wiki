@@ -10,7 +10,7 @@
 
 ## javascript
 
-* [alert消息弹窗](＃alert消息弹窗)
+* [alert消息弹窗](#alert消息弹窗)
 ---
 
 ### 垂直居中的几种方法

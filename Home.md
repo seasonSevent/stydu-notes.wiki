@@ -7,6 +7,10 @@
 * [column实现瀑布流](#column实现瀑布流)
 * [border实现三角形](#border实现三角形)
 
+
+## javascript
+
+* [alert消息弹窗](＃alert消息弹窗)
 ---
 
 ### 垂直居中的几种方法
@@ -120,3 +124,18 @@
         border-color:#000 transparent transparent transparent;
     }
 ```
+
+## `alert`消息弹窗
+
+[css和javascript代码地址](https://github.com/seasonSevent/stydu-notes/tree/master/infomationAlert)
+
+> 关于样式目前就只有`success`和`danger`两个样式需要样式可以自己添加
+`class`名称规范`alert-xxx`就可以了,样式可以自己单独写一个`css`样式也可以在`alert.js`中添加修改。
+
+> 关于使用只需要引入`alert.js`就可以直接调用`message(type,message)`即可，由于没有做一些判断处理，只有简单实现，建议格式如下：
+> ``` javascript
+>   message("success","添加成功!")
+>   message("danger","添加失败!")
+> ```
+
+

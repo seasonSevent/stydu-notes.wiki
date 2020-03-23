@@ -11,6 +11,7 @@
 ## javascript
 
 * [alert消息弹窗](#alert消息弹窗)
+* [this指向](#this指向)
 ---
 
 ### 垂直居中的几种方法
@@ -125,7 +126,7 @@
     }
 ```
 
-## `alert`消息弹窗
+### `alert`消息弹窗
 
 [css和javascript代码地址](https://github.com/seasonSevent/stydu-notes/tree/master/infomationAlert)
 
@@ -138,4 +139,36 @@
 >   message("danger","添加失败!")
 > ```
 
+### `this`指向
 
+在`javascript`中全局的`this`指向默认是指向`Window`，在`function`中`this`默认指向也还是`Window`,在全局和`function`的环境定义一个`let a = 111`的话`this.a`打印出来`undefined`，只有`a`将绑定到`this`的指向上打印`this.a`的时候才会返回`a`的值，代码如下：
+> ```javascript
+>  let a = 111;
+>  console.log(this) // this => Window
+>  console.log(this.a) // this.a => undefined 
+>
+>  function (){
+>   let a = 111;
+>   console.log(this) // this => Window
+>   console.log(this.a) // this.a => undefined     
+>  }
+> 
+>  this.a = a;　// this.a => undefined
+> 
+>  window.a = a;
+>  console.log(this.a) // this.a => 111
+>  
+> ```
+我们在`new`一个`function`的时候会发生`this`指向的改变,`this`会指向`function`,当然如果这个时候我们在`function`定义一个`a`变量，打印`this.a`的时候还是返回`undefined`，只有我们将`a`绑定到`this`上,才会返回`a`的值，代码如下:
+> 一般我们要`new`一个`function`的时候，`function`的首字母应该大写,为了好区分构造函数和普通函数
+> ```javascript
+>  function Fn(){
+>   　console.log(this) // this => fn{}
+>     let a = 111;
+>     console.log(this.a) // this.a => undefined
+>     this.a = a;
+>     console.log(this.a) // => 111 
+> } 
+>  let fn1 = new Fn()
+> ```
+>值得注意的是在对象的方法中使用一些回调函数或箭头函数中`this`指向也会被更改,获取不到我们想要获取的值。

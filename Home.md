@@ -12,7 +12,7 @@
 
 * [alert消息弹窗](#alert消息弹窗)
 * [this指向](#this指向)
-* [vue生命周期]（#vue生命周期）
+* [vue生命周期](#vue生命周期)
 ---
 
 ### 垂直居中的几种方法
@@ -175,6 +175,8 @@
 >值得注意的是在对象的方法中使用一些回调函数或箭头函数中`this`指向也会被更改,获取不到我们想要获取的值。
 
 ### `vue`生命周期
+
+[测试demo地址](https://github.com/seasonSevent/stydu-notes/tree/master/vueLifeCycle)
 
 #### 什么是生命周期？
 vue的生命周期是每个Vue实例在被创建时到销毁经过一系列的初始化过程。

@@ -12,6 +12,7 @@
 
 * [alert消息弹窗](#alert消息弹窗)
 * [this指向](#this指向)
+* [vue生命周期]（#vue生命周期）
 ---
 
 ### 垂直居中的几种方法
@@ -172,3 +173,99 @@
 >  let fn1 = new Fn()
 > ```
 >值得注意的是在对象的方法中使用一些回调函数或箭头函数中`this`指向也会被更改,获取不到我们想要获取的值。
+
+### `vue`生命周期
+
+#### 什么是生命周期？
+vue的生命周期是每个Vue实例在被创建时到销毁经过一系列的初始化过程。
+例如：从开始创建，初始化数据，编译模板，挂在DOM，数据变化时更新DOM，销毁等一系列操作。
+这一系列过程就是Vue的生命周期。和人会生老病死一样，从开始到结束。可以抽象理解为人的生命周期。
+
+#### Vue生命周期图
+![vue生命周期图](./images/vue生命周期图.png)
+
+#### 钩子分析
+
+- `beforeCreate`
+
+实例初始化之后，创建实例之前执行的钩子函数,运行下列代码会发现`data`和`el`都是`undefined`。 这个时候是数据没有，DOM也没有生成。
+
+```
+<body>
+    <div id="app">
+        {{msg}}
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+<script>
+    new Vue({
+        el:"#app",
+        data:{
+            msg:"vue生命周期学习"
+        },
+        beforeCreate(){
+            console.log("beforeCreate:")
+            console.log(this.$data) // => undefiend
+            console.log(this.$el)  // => undefiend
+        }
+    })
+</script>
+```
+
+- created
+  
+实例创建完成后执行的钩子函数,我们这个时候可以读取到数据，但是DOM还没有生成，挂在属性el还不存在。
+```
+    created(){
+        console.log("create:") 
+        console.log(this.$data) // => {__ob__: Observer}
+        console.log(this.$el) // undefined
+    }
+```
+
+- beforeMount
+
+讲编译完成的html挂载到对应的虚拟DOM时出发的钩子，此时页面没有内容，既此剪短解读为：即将挂载。打印此时的`$el`
+
+```
+    beforeMount(){
+        console.log("beforeMount:")
+        console.log(this.$el)
+    }
+```
+打印结果:
+![打印this.$el结果](./images/beforeMount.png)
+
+- mounted
+
+编辑好的html挂载到页面完成后所执行的钩子函数，此时的阶段解读为：挂载完毕阶段。此时再打印`this.$el`可以看到渲染完成的数据。此时编译好的`HTML`已经挂载到了页面上了，页面已经渲染出了数据，一般会利用这个钩子函数做一些`ajax`请求获取数据进行数据初始化。
+PS:mounted在整个实例中只执行一次。
+
+```
+    mounted(){
+        console.log("mounted:")
+        console.log(this.$el)
+    }
+```
+打印结果:
+![mounted打印this.$el的结果](./images/mounted.png)
+
+- beforeUpdate
+
+小总结：当修改vue实例的data时，vue就会自动帮我们更新渲染视图，在这个过程中，vue提供了beforeUpdate的钩子给我们，在检测到我们要修改数据的时候，更新渲染视图之前就会触发钩子beforeUpdate。
+
+- updated
+
+此阶段为更新渲染视图之后，此时再读取视图上的内容，已经是最新的内容。
+PS:
+1. 该钩子在服务器端渲染期间不被调用。
+2. 应该避免在此期间更改状态，因为这可能会导致更新无限循环。
+
+- beforeDestroy
+
+调用实例的destroy()方法可以销毁当前的组件，在销毁前，会触发beforeDestroy钩子。
+
+- destroyed
+
+小总结：成功销毁之后，会触发destroyed钩子，此时该实例与其他实例的关联已经被清除，Vue实例指示的所有东西都会解绑定，所有的事件监听器会被移除，所有的子实例也会被销毁。
+
